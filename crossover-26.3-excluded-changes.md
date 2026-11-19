@@ -1,0 +1,59 @@
+# CrossOver 26.3 
+
+**CrossOver-Specific Changes Not Carried Over During Upstream Rebase:**
+
+- configure: crossover added "-DIS_WOW64_BUILD" CFLAGS into Check for PE cross compiler 
+- configure: Check for `ppoll` and `shm_open` libs/functions and `<sys/eventfd.h>` header file.
+- configure: dnl Crossover hacks (custom crossover's `WINE_APPEND_RULE`)
+- configure, makedep: use a different directory for PO files.
+- actxprxy, mshtml, include: CXHACK 15579: [HACK: Create HTMLDocument in dedicated thread to work around Gecko threading limitation.](https://github.com/ValveSoftware/wine/commit/258d6527c40d721fcc62dd7908f9dd2ab8436ec4).
+- advapi32, shell32: CrossOver Hack 12735: Use a consistent username.
+- bcrypt, crypt32, secur32: CROSSOVER HACK - bug 10151: Add fallback SONAMEs for loading GnuTLS libraries.
+- comctl32_v6: Codeweavers Hack for Project 2010, see bug 9946.
+- dwrite: CROSSOVER HACK - bug 14034 (Android hack).
+- ieframe: CrossOver: We use "CrossOver Web Browser".
+- kernel32/tests: synchronization object tests (`dlls/kernel32/tests/sync.c`).
+- kernelbase: CX HACK 10834: Skipping SetFileSecurity for msoffice programs.
+- kernelbase: CrossOver Hack #22795,: crashing without error dialog for Quicken UpdateIcons.exe.
+- kernelbase, ntdll, wow64, server: All CW HACK 20810, CW HACK 21111: IS_WOW64_BUILD, wow64_using_32bit_prefix, is_32b_prefix_on_wow64 & WINEWOW6432BPREFIXMODE.
+- kernelbase: CrossOver hack 5870 (`CX_HACK_FILESYSTEM_TYPE` and `CX_HACK_REMOTE_DRIVES` env vars).
+- localspl: CW HACK 22800.
+- mountmgr: All `wow64_*` functions from `dlls/mountmgr.sys/unixlib.c`.
+- msi: CrossOver Hack #12413 for Quicken 2015 Premier. Don't install the PDF driver.
+- nsiproxy.sys: All `dlls/nsiproxy.sys/` changes.
+- ntdll: CrossOver hack 14664: hack for `quickenPatch.exe`.
+- ntdll: All CW Hack 24067.
+- ntdll: CrossOver Hack 10523: shunt the loading to CrossOver.
+- ntdll: CW Hack 24717: Promote specially prefixed PE variables into the Unix environment.
+- ntdll: CodeWeavers-specific hack: exclude ourselves from the winewrapper's wait-children process (`WINE_WAIT_CHILD_PIPE` env var).
+- ntdll: CROSSOVER HACK: bug 3853: `WINE_WAIT_CHILD_PIPE` and `WINE_WAIT_CHILD_PIPE_IGNORE` env vars for `explorer.exe`.
+- ntdll: always add a tail to heap allocs to fix Rockstar Launcher installer.
+- ntdll: CW HACK 22584L, 18582, 21548, parts of `apply_binary_patches` (dlls/ntdll/loader.c).
+- shell32: CROSSOVER HACK for bug 13237 - allows updating symlinks in stub bottles.
+- shell32: CrossOver Hack 2412. SHELL_CrossOverFallback.
+- shell32: CrossOver Hack 12791: Create the Desktop folder and put a link to the native one inside.
+- user32: Codeweavers Hack for Quicken Update.
+- win32u: CX HACK 23950: provide a default shm surface for windows with parents in other process.
+- win32u: Part of CROSSOVER HACK - bug 4862: These fonts (ukai.ttf, samyak-oriya.ttf) cause native gdiplus to crash.
+- win32u: CrossOver hack for bug 8982: Hide non-working, semi-transparent window in Quicken 2012.
+- wined3d: CrossOver Hack #18775.
+- winebus.sys: Support for the XBOX360 controller on OS/X.
+- winemac: CW Hack 25964, cocoa_icon_utils.
+- winemac: CrossOver Hack 13440: Get the icon from the passed-in URL if no images.
+- winemac: CrossOver Hack 13440: Find an icon from the CrossOver app bundle.
+- winemac: CrossOver Hack #20512: needs_skyrim_se_launcher_hack.
+- winemac: CW HACK 16933: No Cocoa window decorations for the Quicken main window.
+- winex11: All Hacks (clipboard.c, window.c, x11drv_main.c).
+- wininet: CXHACK: bug 14423: Forcing sync read for Quicken.
+- winspool: Hacks 15766, 21116 (`info.c`) and `DefaultPageSize` (generic.ppd,).
+- loader: CrossOver Hack 10913 (wine_info.plist.in).
+- programs/explorer: CW Hack 24270.
+- programs/iexplore: `iexplorer.inf` changes.
+- programs/services: CW HACK 20218: Quadruple service_pipe_timeout.
+- programs/wineboot: CODEWEAVERS HACK: avoid killing winewrapper.
+- programs/wineboot: CROSSOVER HACK bug 7736. Do prefix initialization in the root desktop.
+- programs/wineboot: HACK: Disable the wait window as it is deemed confusing.
+- programs/winebrowser: on Chrome OS, open HTML in iexplore. Otherwise pass to native browser.
+- programs/winedbg: URLs changes.
+- programs/winemenubuilder: cxmenu.
+- server: crossover usage logging support.
