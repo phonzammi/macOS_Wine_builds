@@ -1,7 +1,5 @@
 # macOS Wine Builds
 
-![Downloads count](https://img.shields.io/github/downloads/phonzammi/macOS_Wine_builds/total.svg)
-
 
 ## Important Notice 🚨
 
